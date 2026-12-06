@@ -10,12 +10,13 @@ const Loader = ({ text }) => {
           width="96"
           color="grey"
           strokeWidth="5"
+          strokeColor="green"
           animationDuration="0.75"
           ariaLabel="rotating-lines-loading"
           wrapperStyle={{}}
           wrapperClass=""
         />
-        <p className="text-slate-800 text-lg font-medium">
+        <p className="text-slate-800">
             {text ? text : "Please wait..."}
         </p>
       </div>
