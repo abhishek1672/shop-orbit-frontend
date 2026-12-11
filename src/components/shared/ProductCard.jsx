@@ -12,6 +12,7 @@ const ProductCard = ({
       price,
       discount,
       specialPrice,
+      about= false,
 })=>{
     const [openProductViewModal,setOpenProductViewModal] = useState(false);
     const buttonLoader = false;
@@ -20,8 +21,10 @@ const ProductCard = ({
 
 
     const handleProductView = (product) =>{
+        if(!about){
         setSelectedViewProduct(product);
         setOpenProductViewModal(true);
+        }
     }
 
     return (
@@ -70,7 +73,9 @@ const ProductCard = ({
                         {truncateText(description,80)}
                     </p>
                 </div>
-                <div className="flex items-center justify-between"> 
+
+                { !about && (
+                        <div className="flex items-center justify-between"> 
                     {specialPrice ? (
                             <div className="flex flex-col">
                                 <span className="text-gray-400 line-through">
@@ -93,11 +98,12 @@ const ProductCard = ({
                         className={`bg-blue-500 ${isAvailable ? "opacity-100 hover:bg-blue-600" : "opacity-70"} 
                         text-white py-2 px-3 rounded-lg items-center transition-colors duration-300 w-36 flex justify-center`}>
                             <FaCartShopping className="mr-2"/>
-                            {isAvailable ? "Add to Cart" : "Stock Out" }
+                            {isAvailable ? "Add to Cart" : "Stock Out"  }
                     </button>
 
                 </div>
-            
+                )}
+
             </div>
             <ProductViewModal
                 open={openProductViewModal}
