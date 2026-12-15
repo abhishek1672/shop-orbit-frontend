@@ -4,12 +4,14 @@ import { IoIosMenu } from "react-icons/io";
 import { Link, useLocation } from "react-router-dom";
 import {Badge} from "@mui/material"
 import { useState } from "react";
+import { useSelector } from "react-redux";
 
 const Navbar = () =>{
 
     const path = useLocation().pathname; 
+    const { cart } =useSelector((stat) => stat.carts)
 
-    const [navarOpen,setNavbarOpen] = useState(false);
+    const [navbarOpen,setNavbarOpen] = useState(false);
 
     return (
         <div className="h-[70px] bg-custom-gradient  text-white z-50 flex items-center sticky top-0">
@@ -21,7 +23,7 @@ const Navbar = () =>{
                 </Link>
 
                 <ul className={`flex sm:gap-10 gap-4 sm:items-center text-slate-800 sm:static absolute left-0 top-[70px] sm:shadow-none shadow-md ${
-                    navarOpen ? "h-fit sm:pb-0 pb-5" : "h-0 overflow-hidden" 
+                    navbarOpen ? "h-fit sm:pb-0 pb-5" : "h-0 overflow-hidden" 
                 } transition-all duration-100 sm:h-fit sm:bg-none bg-custom-gradient text-white sm:w-fit w-full sm:flex-row flex-col px-4 sm:px-0`}>
                     <li className="font-[500] transition-all duration-150">
                         <Link className={`${
@@ -67,7 +69,7 @@ const Navbar = () =>{
                             >
                             <Badge
                                 showZero
-                                badgeContent={0}
+                                badgeContent={cart?.length || 0}
                                 color="primary"
                                 overlap="circular"
                                 anchorOrigin={{
@@ -93,10 +95,10 @@ const Navbar = () =>{
                     </li>
                 </ul>
                 <button
-                    onClick={() =>setNavbarOpen(!navarOpen)}
+                    onClick={() =>setNavbarOpen(!navbarOpen)}
                     className="sm:hidden flex items-center sm:mt-0 mt-2"
                     >
-                        {navarOpen?(
+                        {navbarOpen?(
                             <RxCross2 className="text-white text-3xl" />
                         ):(
                             <IoIosMenu />
