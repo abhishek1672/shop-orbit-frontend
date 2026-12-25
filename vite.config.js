@@ -10,7 +10,5 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react(),tailwindcss()],
-  server:{
-    port:3000
-  }
+  
 })
